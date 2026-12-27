@@ -1,4 +1,7 @@
 *.pdf
+!content/dynamics/chapter-01/0[0-7].pdf
+!content/dynamics/chapter-02/09.pdf
+!content/dynamics/chapter-02/1[0-2].pdf
 *.ppt*
 *.doc*
 *.zip

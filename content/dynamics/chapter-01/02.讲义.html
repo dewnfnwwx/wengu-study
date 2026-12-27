@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>旋转参考系中的运动方程 · 动力气象第一章</title><script>
+MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
+const key='wengu:theme:v1';try{document.documentElement.dataset.theme=localStorage.getItem(key)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script><script async src="../../../assets/vendor/tex-svg.js"></script><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{--bg:#f2f7f3;--paper:#fffefd;--text:#223f37;--muted:#496a60;--line:#d6e6df;--green:#246452;--rose:#994b68;--pink:#fbeef2;--mint:#e6f4ee;background:var(--bg);color:var(--text);margin:0;font:16px/1.95 "Microsoft YaHei",sans-serif}html[data-theme=dark] body{--bg:#11221e;--paper:#1a3029;--text:#eef6f2;--muted:#bdd5ca;--line:#38564d;--green:#9fe2ca;--rose:#f3b7cc;--pink:#412c39;--mint:#233e36}a,button{color:var(--green);text-decoration:none;font:inherit;cursor:pointer}a:hover{text-decoration:underline}button{border:0;background:none}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4vw,calc(50% - 420px));font-size:14px}main,footer{max-width:864px;margin:24px auto;padding:0 16px}header,article{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,48px);background:var(--paper)}header{background:linear-gradient(125deg,var(--mint),var(--paper) 60%,var(--pink));margin-bottom:16px}small{font-weight:700;letter-spacing:.09em;color:var(--rose)}h1,h2,h3{line-height:1.52;color:var(--green);text-wrap:pretty}h1{font:700 clamp(26px,4vw,38px)/1.45 SimSun,serif;margin:.4em 0}h2{font-size:22px;margin:2em 0 .7em;padding-top:1em;border-top:1px solid var(--line)}h2:first-child{margin-top:0;border:none;padding-top:0}h3{font-size:18px;margin:1.5em 0 .5em}header p,footer{color:var(--muted)}p{margin:.8em 0}header a,footer a{display:inline-block;padding:5px 15px;background:var(--paper);border:1px solid var(--line);border-radius:20px;font-size:14px}.tip,details,blockquote{padding:14px 18px;border-radius:14px;background:var(--mint);margin:18px 0}.tip,blockquote{background:var(--pink);border-left:4px solid var(--rose)}summary{cursor:pointer;color:var(--green);font-weight:600}article{overflow-wrap:anywhere}mjx-container[display=true],.scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:9px 0}table{border-collapse:collapse;font-size:15px;width:100%;min-width:490px}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--mint)}ul,ol{padding-left:1.45em}li{margin:.45em 0}footer{padding-bottom:42px}progress{width:100%;accent-color:var(--green);height:7px} @media(max-width:600px){body{font-size:15px}main{padding:0 9px;margin-top:12px}article,header{padding:18px 15px}h2{font-size:19px}nav{gap:6px;font-size:13px}.tip,details{padding:12px}}@media print{nav,footer,.row,progress{display:none}body,article,header{background:white!important;color:black!important}article,header{padding:0;border:none}h2,h3{break-after:avoid}main{max-width:none}}header{padding-block:22px}header p{display:none}.focus{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:18px;padding:18px clamp(16px,4vw,32px);margin-bottom:18px}.focus h2{border:0;margin:6px 0;padding:0;font-size:clamp(19px,3vw,25px)}.focus details{margin:12px 0}.focus .trap{color:var(--rose);background:var(--pink);padding:8px 14px;border-radius:10px;font-weight:bold}.focus a{display:inline-block;margin-right:20px;font-size:14px;text-decoration:underline;text-underline-offset:4px}article :target{background:var(--mint);outline:5px solid var(--mint)}#quiz{display:block}article h3{color:var(--rose)}</style></head><body><nav><a href="../../../index.html#/note/dynamics/chapter-01">← 第一章目录</a><span>03 / 08</span><button id="theme">切换明暗</button></nav><main><header><small>动力气象　/　1.3–4</small><h1>旋转参考系中的运动方程</h1><p>分解科氏力，辨认有效重力，把动量、质量、热量和水汽方程连起来。</p><div class="row"><a href="02.pdf" target="_blank" rel="noopener">对照原课件 · 48 页 ↗</a><a href="#quiz">直接自测 ↓</a></div></header><section class="focus"><small>本讲重点　·　第 1 章试卷 8–11 题</small><h2>科氏力看速度与地轴的夹角。</h2><p>先用完整叉乘判断方向，再决定能否只考虑水平分量。科氏力垂直于相对速度，不做功。</p><p class="trap">易错　赤道上为零的是传统水平近似里的科氏参数。</p><details><summary>判断对错　赤道上空气竖直上升时，科氏力为零。</summary><p>错。赤道上地轴指向当地正北，向北与向上叉乘指东，再取负号，得到向西。</p></details><a href="#part1">看关键步骤 ↓</a><a href="#part3">看例题 ↓</a></section><article><h2 id="part0">1.3　站在地球上看，风为什么会拐弯？</h2>
+<p>课件第 3–4、13–14 页。想象你站在转盘中央，把球沿地面直线推出。旁边的人看到球走直线，你却看到球偏离了脚下的刻度线。球没有突然受到横向推力，是你用来量方向的刻度线在旋转。气象站也在跟地球一起转，测到的是空气相对地面的速度。</p>
+<h3 id="part1">从绝对加速度换到相对加速度</h3>
+<p>设地球以恒定角速度 $\boldsymbol\Omega$ 自转。下标 $a$ 表示惯性系，$r$ 表示随地球旋转的参考系。矢量的变化包含分量变化和基底转动两部分，因此对任意矢量 $\mathbf A$ 有</p>
+$$\left(\frac{d\mathbf A}{dt}\right)_a=\left(\frac{d\mathbf A}{dt}\right)_r+\boldsymbol\Omega\times\mathbf A.$$
+<ol>
+<li>先对位置矢量 $\mathbf r$ 求导，得到绝对速度 $\mathbf V_a=\mathbf V+\boldsymbol\Omega\times\mathbf r$。这里 $\mathbf V$ 是相对风速。</li>
+<li>再对绝对速度求导。相对速度的基底转动贡献一次 $\boldsymbol\Omega\times\mathbf V$，牵连速度随位置改变又贡献一次，这就是系数 2 的来源。</li>
+</ol>
+$$\mathbf a_a=\frac{D\mathbf V}{Dt}+2\boldsymbol\Omega\times\mathbf V+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r).$$
+<p>最后一项是指向地轴的向心加速度。把它移到受力一侧，就得到背离地轴的惯性离心力。它和地球引力合成有效重力 $\mathbf g$，此后不再另加离心力。</p>
+<h3 id="part2">四项如何写进运动方程？</h3>
+<p>课件第 6–13、24 页。取横截面积为 $A$、东西长为 $\Delta x$ 的小气块。西面向东推，东面向西推，合力约为 $-p_x A\Delta x$。除以质量 $\rho A\Delta x$，得东向加速度 $-p_x/\rho$。另外两方向同理。</p>
+$$\frac{D\mathbf V}{Dt}=-\frac{1}{\rho}\nabla p+\mathbf g+\mathbf F-2\boldsymbol\Omega\times\mathbf V.$$
+<div class="scroll"><table><thead><tr><th>单位质量上的力</th><th>判断线索</th></tr></thead><tbody>
+<tr><td>气压梯度力</td><td>垂直等压面，从高压指向低压。相同压强梯度下，密度小的气块加速度更大。</td></tr>
+<tr><td>有效重力</td><td>近似铅直向下。离心力大小取决于到地轴的距离，在两极为零。</td></tr>
+<tr><td>摩擦力 $\mathbf F$</td><td>相邻气层交换动量。课件讨论分子黏性，忽略它不等于近地面湍流也可忽略。</td></tr>
+<tr><td>科氏力</td><td>与相对速度垂直，点积为零，故不做功。它可以改变风向，不能单独改变风速大小。</td></tr>
+</tbody></table></div>
+<h3 id="part3">例题｜赤道上的三种运动</h3>
+<p>改编自课件第 20–22 页。空气分别向东、向北、向上运动，速率均为 $10\,\mathrm{m\,s^{-1}}$。取 $\Omega=7.29\times10^{-5}\,\mathrm{s^{-1}}$，求科氏加速度。</p>
+<p><strong>解：</strong>取东、北、上为右手坐标轴。赤道上地轴平行当地北向，故 $\boldsymbol\Omega=(0,\Omega,0)$。先叉乘，再乘负二：</p>
+$$-2\boldsymbol\Omega\times(u,v,w)=(-2\Omega w,0,2\Omega u).$$
+<p>向东时只有第三分量，方向向上；向北时速度与地轴平行，结果为零；向上时只有第一分量，方向向西。两个非零结果的大小均为 $2\times7.29\times10^{-5}\times10=1.458\times10^{-3}\,\mathrm{m\,s^{-2}}$。</p>
+<div class="tip"><strong>易错：</strong>赤道上 $f=2\Omega\sin\varphi=0$，消失的是水平风引起的水平偏转，不能据此把整个三维叉乘删掉。</div>
+<h2 id="part4">1.4　空气上升时，质量、温度和水汽怎样变？</h2>
+<p>课件第 29–36 页。跟着一个不漏气的气球看，质量不变，体积仍能变大。设体积为 $\delta\tau$，将 $D(\rho\delta\tau)/Dt=0$ 展开，利用单位体积的膨胀率等于速度散度，得到</p>
+$$\frac{D\rho}{Dt}=-\rho\nabla\cdot\mathbf V\quad\Longleftrightarrow\quad \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf V)=0.$$
+<p>左式跟随气块，右式守在固定小盒旁核算质量净流出。散度为正表示气块膨胀，随体密度下降；固定站点还可能有别处的稠密空气流来。</p>
+<h3 id="part5">温度为什么能在没有加热时降低？</h3>
+<p>课件第 37–43 页。干空气满足 $p\alpha=R_dT$，比容 $\alpha=1/\rho$。忽略黏性耗散，单位质量加热率 $Q$ 用于增加内能和膨胀做功。对状态方程求导，用 $pD\alpha/Dt=R_dDT/Dt-\alpha Dp/Dt$ 代换，再用 $c_p=c_v+R_d$：</p>
+$$Q=c_v\frac{DT}{Dt}+p\frac{D\alpha}{Dt}=c_p\frac{DT}{Dt}-\alpha\frac{Dp}{Dt}.$$
+<p>干绝热上升时 $Q=0$、$Dp/Dt&lt;0$，所以气温降低。除以 $c_pT$ 并合并对数，得 $D\ln\theta/Dt=Q/(c_pT)$，其中 $\theta=T(p_0/p)^{R_d/c_p}$。干绝热时守恒的是位温，不是气温。</p>
+<p>课件第 45–47 页。湿空气用虚温 $T_v$ 写 $p=\rho R_dT_v$。将水汽密度写成 $\rho_v=\rho q$，水汽守恒式减去比湿 $q$ 乘连续方程，得 $\rho Dq/Dt=S$，其中 $S$ 是单位体积水汽净源。凝结使比湿下降，对应潜热加热率 $-L(Dq/Dt)_{\rm 凝结}$ 为正。</p>
+<span id="quiz"></span><details><summary>自测 1｜气块相对地面静止，离心力和科氏力都消失吗？</summary><p>科氏力消失。只要不在地轴上，气块仍随地球绕轴转动，离心力仍在，已计入有效重力。</p></details>
+<details><summary>自测 2｜干绝热气块由 1000 hPa 升到 900 hPa，初温 300 K，末温多少？</summary><p>取 $R_d/c_p=0.286$。位温守恒给出 $T_2=T_1(p_2/p_1)^{0.286}=300(0.9)^{0.286}\approx291.1\,\mathrm K$。气压下降、温度降低，符合膨胀做功的判断。</p></details>
+</article></main><footer><a href="01.讲义.html">← 上一讲</a><span>自测答案已展开 <b id="count">0</b> / 2</span><a href="03.讲义.html">下一讲 →</a></footer><script>
+document.querySelector('#theme').onclick=()=>{const el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,el.dataset.theme)}catch{}};
+document.querySelectorAll('article details').forEach(d=>d.ontoggle=()=>document.querySelector('#count').textContent=document.querySelectorAll('article details[open]').length);
+</script></body></html>

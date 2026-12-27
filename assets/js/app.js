@@ -492,7 +492,7 @@
     const repoButton = REPO_BASE
       ? `<a class="icon-btn" id="repo-link" href="${REPO_BASE}" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 上查看源代码" title="在 GitHub 上查看源代码">${icon('github', 19)}</a>`
       : '';
-    const ownerLabel = '公开练习版';
+    const ownerLabel = '大气科学自习室';
 
     appEl.innerHTML = `
       <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
@@ -765,6 +765,12 @@
       }
       if (/^(mailto:|tel:)/i.test(rawHref)) return;
       const [pathPart] = rawHref.split('#');
+      if (pathPart.startsWith('./content/dynamics/chapter-') && /\.(pdf|html)$/i.test(pathPart)) {
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.classList.add('course-file');
+        return;
+      }
       if (/\.md$/i.test(pathPart.split('?')[0])) {
         const linkedPath = normalizePosixPath(baseDir, pathPart.split('?')[0]);
         const targetId = linkedPath ? linkedPath.replace(/\.md$/i, '') : '';
@@ -1070,7 +1076,7 @@
           <div class="daily-wrap">${dailyCardHtml(dailyNote)}</div>
         </section>
 
-        <aside class="private-entry"><div><strong>我的动力气象课件</strong><p>原讲义和 PDF 保存在 GitHub 私有仓库，需登录有权限的账号。</p></div><div><a href="https://github.com/dewnfnwwx/wengu-review/tree/main/content/dynamics/chapter-01" target="_blank" rel="noopener noreferrer">第一章 ↗</a><a href="https://github.com/dewnfnwwx/wengu-review/tree/main/content/dynamics/chapter-02" target="_blank" rel="noopener noreferrer">第二章 ↗</a></div></aside>
+        <aside class="private-entry"><div><strong>动力气象 · 讲义与课件</strong><p>8 份详细讲义，12 份 PDF，共 637 页。点击章节直接阅读。</p></div><div><a href="#/note/dynamics/chapter-01">第一章 · 基本方程组</a><a href="#/note/dynamics/chapter-02">第二章 · 环流与涡度</a></div></aside>
         <section class="home-section" aria-labelledby="subjects-heading">
           <div class="section-head">
             <div>
@@ -1190,7 +1196,7 @@
           .toLowerCase();
         return terms.every((term) => haystack.includes(term));
       })
-      .sort((a, b) => b.updated.localeCompare(a.updated) || a.title.localeCompare(b.title, 'zh-CN'));
+      .sort((a, b) => b.updated.localeCompare(a.updated) || Number(!a.id.startsWith('dynamics/chapter-')) - Number(!b.id.startsWith('dynamics/chapter-')) || a.order - b.order || a.title.localeCompare(b.title, 'zh-CN'));
   }
 
   function syncLibraryChips() {

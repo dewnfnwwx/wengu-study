@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>平衡流场与热成风 · 动力气象第一章</title><script>
+MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
+const key='wengu:theme:v1';try{document.documentElement.dataset.theme=localStorage.getItem(key)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script><script async src="../../../assets/vendor/tex-svg.js"></script><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{--bg:#f2f7f3;--paper:#fffefd;--text:#223f37;--muted:#496a60;--line:#d6e6df;--green:#246452;--rose:#994b68;--pink:#fbeef2;--mint:#e6f4ee;background:var(--bg);color:var(--text);margin:0;font:16px/1.95 "Microsoft YaHei",sans-serif}html[data-theme=dark] body{--bg:#11221e;--paper:#1a3029;--text:#eef6f2;--muted:#bdd5ca;--line:#38564d;--green:#9fe2ca;--rose:#f3b7cc;--pink:#412c39;--mint:#233e36}a,button{color:var(--green);text-decoration:none;font:inherit;cursor:pointer}a:hover{text-decoration:underline}button{border:0;background:none}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4vw,calc(50% - 420px));font-size:14px}main,footer{max-width:864px;margin:24px auto;padding:0 16px}header,article{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,48px);background:var(--paper)}header{background:linear-gradient(125deg,var(--mint),var(--paper) 60%,var(--pink));margin-bottom:16px}small{font-weight:700;letter-spacing:.09em;color:var(--rose)}h1,h2,h3{line-height:1.52;color:var(--green);text-wrap:pretty}h1{font:700 clamp(26px,4vw,38px)/1.45 SimSun,serif;margin:.4em 0}h2{font-size:22px;margin:2em 0 .7em;padding-top:1em;border-top:1px solid var(--line)}h2:first-child{margin-top:0;border:none;padding-top:0}h3{font-size:18px;margin:1.5em 0 .5em}header p,footer{color:var(--muted)}p{margin:.8em 0}header a,footer a{display:inline-block;padding:5px 15px;background:var(--paper);border:1px solid var(--line);border-radius:20px;font-size:14px}.tip,details,blockquote{padding:14px 18px;border-radius:14px;background:var(--mint);margin:18px 0}.tip,blockquote{background:var(--pink);border-left:4px solid var(--rose)}summary{cursor:pointer;color:var(--green);font-weight:600}article{overflow-wrap:anywhere}mjx-container[display=true],.scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:9px 0}table{border-collapse:collapse;font-size:15px;width:100%;min-width:490px}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--mint)}ul,ol{padding-left:1.45em}li{margin:.45em 0}footer{padding-bottom:42px}progress{width:100%;accent-color:var(--green);height:7px} @media(max-width:600px){body{font-size:15px}main{padding:0 9px;margin-top:12px}article,header{padding:18px 15px}h2{font-size:19px}nav{gap:6px;font-size:13px}.tip,details{padding:12px}}@media print{nav,footer,.row,progress{display:none}body,article,header{background:white!important;color:black!important}article,header{padding:0;border:none}h2,h3{break-after:avoid}main{max-width:none}}header{padding-block:22px}header p{display:none}.focus{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:18px;padding:18px clamp(16px,4vw,32px);margin-bottom:18px}.focus h2{border:0;margin:6px 0;padding:0;font-size:clamp(19px,3vw,25px)}.focus details{margin:12px 0}.focus .trap{color:var(--rose);background:var(--pink);padding:8px 14px;border-radius:10px;font-weight:bold}.focus a{display:inline-block;margin-right:20px;font-size:14px;text-decoration:underline;text-underline-offset:4px}article :target{background:var(--mint);outline:5px solid var(--mint)}#quiz{display:block}article h3{color:var(--rose)}</style></head><body><nav><a href="../../../index.html#/note/dynamics/chapter-01">← 第一章目录</a><span>08 / 08</span><button id="theme">切换明暗</button></nav><main><header><small>动力气象　/　1.13–14</small><h1>平衡流场与热成风</h1><p>辨认地转风、梯度风和旋衡风，利用层平均温度判断地转风的垂直切变。</p><div class="row"><a href="07.pdf" target="_blank" rel="noopener">对照原课件 · 77 页 ↗</a><a href="#quiz">直接自测 ↓</a></div></header><section class="focus"><small>本讲重点　·　第 1 章试卷 19–25 题</small><h2>先判哪几种力平衡，再算高低层风差。</h2><p>第 19–22 题辨流型与地转偏差；第 23–25 题看正压、斜压和热成风。热成风是上层地转风矢量减下层地转风矢量。</p><p class="trap">易错　不能只减风速大小，也不要把上下层顺序写反。</p><details><summary>判断对错　上下两层地转风的风速相同，热成风就一定为零。</summary><p>错。例如下层向东、上层向北，即使等速，上层减下层仍指向西北。只有两个风矢量完全相同，差才为零。</p></details><a href="#part1">看关键步骤 ↓</a><a href="#part4">热成风推导 ↓</a><a href="#part3">看例题 ↓</a></section><article><h2 id="part0">01　风速没变，为什么还有加速度？</h2>
+<p>课件 1.13–14 第 2–7 页。骑车匀速过弯，速度表的读数不动，你却要向弯内侧倾斜。风也一样：<strong>速率不变只说明没有切向加速度，转弯仍需要法向加速度。</strong>这正是用地转风估计弯曲气流时会产生偏差的原因。</p>
+<p>采用自然坐标，$s$ 轴顺着风吹去的方向，$n$ 轴指向风的左侧，$\mathbf k$ 铅直向上。令 $V$ 为速率，$R_c$ 为有符号的轨迹曲率半径，左转为正、右转为负。以下讨论北半球中纬度自由大气，$f&gt;0$，忽略摩擦。</p>
+<p>微团走过弧长 $ds$，风向转过 $d\alpha=ds/R_c$，于是转向率为 $V/R_c$。把它乘以速率，便得到向左为正的法向加速度 $V^2/R_c$。将气压梯度力与科氏力投影到两个方向：</p>
+$$\frac{DV}{Dt}=-\frac1\rho\frac{\partial p}{\partial s},\qquad \frac{V^2}{R_c}=G-fV,\quad G=-\frac1\rho\frac{\partial p}{\partial n}.$$
+<p>$G$ 是气压梯度力在左法向的分量。北半球科氏力指向风的右侧，所以写成 $-fV$。沿等压线流动时切向气压梯度为零，接下来只需判断法向有哪些项不能忽略。</p>
+<h2 id="part1">02　从同一个方程认出四种流型</h2>
+<p>课件第 13–27、29–36 页。先问轨迹弯不弯，再问气压梯度力、科氏力哪一个可以忽略。曲率项是加速度，若移到力的一侧才对应惯性离心项，不能重复计入。</p>
+<div class="scroll"><table><thead><tr><th>流型</th><th>法向关系</th><th>识别线索</th></tr></thead><tbody>
+<tr><td>地转风</td><td>$G=fV_g$</td><td>曲率可忽略。风沿等压线吹，背风而立，左低右高。</td></tr>
+<tr><td>惯性流</td><td>$V^2/R_c=-fV$</td><td>水平气压梯度为零。非零风速下 $R_c=-V/f$，北半球向右转。若 $f$ 恒定，绕一圈的时间为 $2\pi/f$。</td></tr>
+<tr><td>旋衡风</td><td>$V^2/R_c=G$</td><td>小尺度强旋转时科氏力可忽略。气压梯度力指向曲率中心；仅凭低压中心不能判定转向。</td></tr>
+<tr><td>梯度风</td><td>$V^2/R_c+fV=G$</td><td>气压梯度力、科氏力与曲率项都要保留，用于近似沿弯曲等压线的定常气流。</td></tr>
+</tbody></table></div>
+<h3 id="part2">正常梯度风为什么低压侧慢、高压侧快？</h3>
+<p>取相同气压梯度和纬度，将 $G=fV_g$ 代回梯度风式，得到 $V_g-V=V^2/(fR_c)$。绕正常低压左转，右端为正，故 $V&lt;V_g$：气压梯度力除了抵消科氏力，还得留出一部分使空气转弯。绕正常高压右转，右端为负，故 $V&gt;V_g$。</p>
+<p>令高压的半径大小为 $r=|R_c|$，则 $G=fV-V^2/r$。配方得 $G=f^2r/4-(V-fr/2)^2/r$，所以 $G$ 不能超过 $f^2r/4$。出现两个正根时，正常支是曲率减弱后趋近地转风的较小根，不能只凭“风速为正”选根。</p>
+<h3 id="part3">例题一｜等压线疏密相同，弯曲后风速是多少？</h3>
+<p>设 $f=10^{-4}\,\mathrm{s^{-1}}$，$G=1.2\times10^{-3}\,\mathrm{m\,s^{-2}}$，低压和高压的半径大小都为 500 km。先算直线参考值 $V_g=G/f=12\,\mathrm{m\,s^{-1}}$。把半径换成米，在下式中风速用米每秒计：</p>
+<ol>
+<li>低压取 $R_c=+5\times10^5\,\mathrm m$，得 $V^2+50V-600=0$。两根为 10 和 $-60$，速率不能为负，取 10。</li>
+<li>高压取 $R_c=-5\times10^5\,\mathrm m$，得 $V^2-50V+600=0$。两根为 20 和 30。正常支在 $fr/2=25\,\mathrm{m\,s^{-1}}$ 以下，取 20。</li>
+</ol>
+<p>检验：$10&lt;12&lt;20$。比较时固定的是梯度力和纬度，不是说任意低压的风都比任意高压弱。</p>
+<div class="tip"><strong>地转偏差（第 19–21 页）</strong>是实际风减地转风的矢量差。无摩擦时 $\mathbf V-\mathbf V_g=\mathbf k\times(D\mathbf V/Dt)/f$，北半球指向水平加速度左侧。若实际风有跨等压线吹向低压的分量，气压梯度力就能做正功。单纯转弯也产生地转偏差，却未必改变动能。</div>
+<h2 id="part4">03　从暖层更厚推到热成风</h2>
+<p>课件第 52–62 页。想象两个并排的气柱，底部等压面一样高。暖柱更厚，顶部等压面在暖侧抬得更高。上层等高线的分布因此不同于下层，两层地转风也就不同。<strong>热成风是上层地转风减下层地转风，不是一股额外吹来的风。</strong></p>
+<ol>
+<li>在等压面上，用地转平衡把风写成 $\mathbf V_g=\mathbf k\times\nabla_p\Phi/f$。</li>
+<li>取下层 $p_b&gt;p_t$，两层相减。由静力测厚公式，$\Phi_t-\Phi_b=R\bar T\ln(p_b/p_t)$，其中 $\bar T$ 按对数气压平均。</li>
+<li>把位势差代回去，气压上下限固定，水平梯度只作用于层平均温度：</li>
+</ol>
+$$\mathbf V_T=\mathbf V_g(p_t)-\mathbf V_g(p_b)=\frac Rf\ln\frac{p_b}{p_t}\,\mathbf k\times\nabla_p\bar T.$$
+<p>温度梯度指向暖区，叉乘 $\mathbf k\times$ 把它逆时针转 90°。北半球顺着热成风看，<strong>左冷右暖</strong>。干空气正压时等压面上无水平温度梯度，地转风无铅直切变；斜压时则要考虑切变。别把水平温差和同一站上下层的温差混淆。</p>
+<h3 id="part5">例题二｜从探空风判断冷暖平流（第 64–67 页）</h3>
+<p>按课件的风矢量图设题。取东、北为正，850 hPa 地转风为 $(0,10)$，500 hPa 为 $(12,10)$，单位均为米每秒。先算上减下，得 $(12,0)$，热成风向东，所以北冷南暖。两层风都向北输送南边的暖空气，故为暖平流。再检查转向：从向北转为向东北，随高度顺时针旋转，结论一致。</p>
+<div class="tip"><strong>易错：</strong>同起点画上下层风，热成风箭头从低层风的箭头尖指向高层风的箭头尖。北半球近地转条件下，随高度顺转通常指示暖平流，逆转指示冷平流；摩擦显著的近地层不能机械套用。</div>
+<h2 id="part6">04　合上课件自测</h2>
+<span id="quiz"></span><details><summary>① 水平气压梯度为零，空气已有向东初速。它会立刻停止吗？</summary><p>不会。忽略摩擦，科氏力始终垂直于速度，只改变方向。北半球先向南偏，若 $f$ 恒定，就作顺时针惯性圆运动。</p></details>
+<details><summary>② 低层风向东 8 米每秒，高层也向东 18 米每秒。热成风为零吗？有温度平流吗？</summary><p>热成风向东 10 米每秒，说明北冷南暖。两层地转风都平行于层平均等温线，因此按层平均温度梯度判断，水平温度平流为零。有切变不等于有跨等温线的输送。</p></details>
+</article></main><footer><a href="06.讲义.html">← 上一讲</a><span>自测答案已展开 <b id="count">0</b> / 2</span><a href="../../../index.html#/note/dynamics/chapter-01">回目录 →</a></footer><script>
+document.querySelector('#theme').onclick=()=>{const el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,el.dataset.theme)}catch{}};
+document.querySelectorAll('article details').forEach(d=>d.ontoggle=()=>document.querySelector('#count').textContent=document.querySelectorAll('article details[open]').length);
+</script></body></html>

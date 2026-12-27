@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>球坐标系中的基本方程组 · 动力气象第一章</title><script>
+MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
+const key='wengu:theme:v1';try{document.documentElement.dataset.theme=localStorage.getItem(key)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script><script async src="../../../assets/vendor/tex-svg.js"></script><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{--bg:#f2f7f3;--paper:#fffefd;--text:#223f37;--muted:#496a60;--line:#d6e6df;--green:#246452;--rose:#994b68;--pink:#fbeef2;--mint:#e6f4ee;background:var(--bg);color:var(--text);margin:0;font:16px/1.95 "Microsoft YaHei",sans-serif}html[data-theme=dark] body{--bg:#11221e;--paper:#1a3029;--text:#eef6f2;--muted:#bdd5ca;--line:#38564d;--green:#9fe2ca;--rose:#f3b7cc;--pink:#412c39;--mint:#233e36}a,button{color:var(--green);text-decoration:none;font:inherit;cursor:pointer}a:hover{text-decoration:underline}button{border:0;background:none}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4vw,calc(50% - 420px));font-size:14px}main,footer{max-width:864px;margin:24px auto;padding:0 16px}header,article{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,48px);background:var(--paper)}header{background:linear-gradient(125deg,var(--mint),var(--paper) 60%,var(--pink));margin-bottom:16px}small{font-weight:700;letter-spacing:.09em;color:var(--rose)}h1,h2,h3{line-height:1.52;color:var(--green);text-wrap:pretty}h1{font:700 clamp(26px,4vw,38px)/1.45 SimSun,serif;margin:.4em 0}h2{font-size:22px;margin:2em 0 .7em;padding-top:1em;border-top:1px solid var(--line)}h2:first-child{margin-top:0;border:none;padding-top:0}h3{font-size:18px;margin:1.5em 0 .5em}header p,footer{color:var(--muted)}p{margin:.8em 0}header a,footer a{display:inline-block;padding:5px 15px;background:var(--paper);border:1px solid var(--line);border-radius:20px;font-size:14px}.tip,details,blockquote{padding:14px 18px;border-radius:14px;background:var(--mint);margin:18px 0}.tip,blockquote{background:var(--pink);border-left:4px solid var(--rose)}summary{cursor:pointer;color:var(--green);font-weight:600}article{overflow-wrap:anywhere}mjx-container[display=true],.scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:9px 0}table{border-collapse:collapse;font-size:15px;width:100%;min-width:490px}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--mint)}ul,ol{padding-left:1.45em}li{margin:.45em 0}footer{padding-bottom:42px}progress{width:100%;accent-color:var(--green);height:7px} @media(max-width:600px){body{font-size:15px}main{padding:0 9px;margin-top:12px}article,header{padding:18px 15px}h2{font-size:19px}nav{gap:6px;font-size:13px}.tip,details{padding:12px}}@media print{nav,footer,.row,progress{display:none}body,article,header{background:white!important;color:black!important}article,header{padding:0;border:none}h2,h3{break-after:avoid}main{max-width:none}}header{padding-block:22px}header p{display:none}.focus{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:18px;padding:18px clamp(16px,4vw,32px);margin-bottom:18px}.focus h2{border:0;margin:6px 0;padding:0;font-size:clamp(19px,3vw,25px)}.focus details{margin:12px 0}.focus .trap{color:var(--rose);background:var(--pink);padding:8px 14px;border-radius:10px;font-weight:bold}.focus a{display:inline-block;margin-right:20px;font-size:14px;text-decoration:underline;text-underline-offset:4px}article :target{background:var(--mint);outline:5px solid var(--mint)}#quiz{display:block}article h3{color:var(--rose)}</style></head><body><nav><a href="../../../index.html#/note/dynamics/chapter-01">← 第一章目录</a><span>04 / 08</span><button id="theme">切换明暗</button></nav><main><header><small>动力气象　/　1.5–6</small><h1>球坐标系中的基本方程组</h1><p>从经纬线长度和基矢变化推导曲率项，区分薄层近似与局地平面。</p><div class="row"><a href="03.pdf" target="_blank" rel="noopener">对照原课件 · 49 页 ↗</a><a href="#quiz">直接自测 ↓</a></div></header><section class="focus"><small>本讲重点　·　第 1 章试卷 12 题</small><h2>先算纬圈半径，再把经度差换成距离。</h2><p>同样的经度差，纬度越高，东西距离越短。基矢随位置改变，求导时不能漏掉它。</p><p class="trap">易错　曲率项来自基矢变化，不是新的相互作用力。</p><details><summary>判断对错　在北纬 60°，沿纬圈走 1° 的路程约为赤道上的一半。</summary><p>对。纬圈半径是地球半径乘纬度余弦，60° 的余弦为 0.5。</p></details><a href="#part1">看关键步骤 ↓</a><a href="#part5">看例题 ↓</a></section><article><h2 id="part0">1.5　球面上一直向东，速度矢量为什么仍会变？</h2>
+<p>课件第 2–8 页。沿一条纬线匀速飞行，仪表始终显示“向东”，从地球外面看，航迹却绕地轴画圆。每个位置的“东”都不同。求加速度时，既要算风速分量的变化，也要算东、北、上三个方向本身的变化。</p>
+<h3 id="part1">先把经纬度换成距离</h3>
+<p>用经度 $\lambda$、纬度 $\varphi$ 和地心距 $r=a+z$ 定位，角度按弧度计算。沿纬圈走，半径是 $r\cos\varphi$；沿经圈走，半径才是 $r$。用弧长等于半径乘转角，得到下表。</p>
+<div class="scroll"><table><thead><tr><th>方向</th><th>微小位移</th><th>速度分量</th></tr></thead><tbody>
+<tr><td>东 $\mathbf i$</td><td>$r\cos\varphi\,d\lambda$</td><td>$u=r\cos\varphi\,\dot\lambda$</td></tr>
+<tr><td>北 $\mathbf j$</td><td>$r\,d\varphi$</td><td>$v=r\dot\varphi$</td></tr>
+<tr><td>上 $\mathbf k$</td><td>$dr$</td><td>$w=\dot r$</td></tr>
+</tbody></table></div>
+<p>把三个坐标变化率代入链式法则。对温度等标量，随体求导就是</p>
+$$\frac{D}{Dt}=\partial_t+\frac{u}{r\cos\varphi}\partial_\lambda+\frac{v}{r}\partial_\varphi+w\partial_r.$$
+<h3 id="part2">推导｜把基底的转动算进去</h3>
+<p>课件第 8–19 页。先看东向单位矢量。沿经线移动时东向不变；沿纬线转过 $d\lambda$ 时，东向矢量转过同样的角度，改变量指向地轴。这个方向在北向和向上方向的投影分别为 $\sin\varphi$ 和 $-\cos\varphi$。乘上 $\dot\lambda$，得第一式。再用铅直方向随经纬度的变化及三轴正交关系，得到另外两式：</p>
+$$\begin{aligned}
+\frac{D\mathbf i}{Dt}&amp;=\frac{u\tan\varphi}{r}\mathbf j-\frac{u}{r}\mathbf k,\\
+\frac{D\mathbf j}{Dt}&amp;=-\frac{u\tan\varphi}{r}\mathbf i-\frac{v}{r}\mathbf k,\\
+\frac{D\mathbf k}{Dt}&amp;=\frac{u}{r}\mathbf i+\frac{v}{r}\mathbf j.
+\end{aligned}$$
+<p>对 $\mathbf V=u\mathbf i+v\mathbf j+w\mathbf k$ 用乘积法则。只收集东向分量，就有 $Du/Dt$、来自 $vD\mathbf j/Dt$ 的 $-uv\tan\varphi/r$ 和来自 $wD\mathbf k/Dt$ 的 $uw/r$。同理收集北向和铅直分量。令 $f=2\Omega\sin\varphi$、$\tilde f=2\Omega\cos\varphi$，下标表示偏导，略去摩擦：</p>
+$$\begin{aligned}
+\frac{Du}{Dt}-\frac{uv\tan\varphi}{r}+\frac{uw}{r}&amp;=-\frac{p_\lambda}{\rho r\cos\varphi}+fv-\tilde f w,\\
+\frac{Dv}{Dt}+\frac{u^2\tan\varphi}{r}+\frac{vw}{r}&amp;=-\frac{p_\varphi}{\rho r}-fu,\\
+\frac{Dw}{Dt}-\frac{u^2+v^2}{r}&amp;=-\frac{p_r}{\rho}-g+\tilde f u.
+\end{aligned}$$
+<div class="tip"><strong>易错：</strong>左边的曲率项源自当地标架改变，右边的科氏项源自地球自转。即使令 $\Omega=0$，在球面上沿纬圈运动仍有向心加速度。</div>
+<h3 id="part3">连续方程也要看球面的几何形状</h3>
+<p>课件第 20–21 页。球面小盒的体积为 $r^2\cos\varphi\,d\lambda\,d\varphi\,dr$。向北时经线间距会变，向上时水平截面会变，因此不同面上的通量不能只减风速。由净流出除以体积得到</p>
+$$\nabla\cdot\mathbf V=\frac{\partial_\lambda u+\partial_\varphi(v\cos\varphi)}{r\cos\varphi}+\frac{\partial_r(r^2w)}{r^2}.$$
+<p>代回 $D\ln\rho/Dt=-\nabla\cdot\mathbf V$ 即为连续方程。展开后多出的 $-v\tan\varphi/r$ 和 $2w/r$，分别反映经线汇聚和水平面积随高度增大。</p>
+<h2 id="part4">1.6　薄层近似与局地平面，分别省去了什么？</h2>
+<p>课件第 23–25、34–41 页。大气厚度远小于地球半径，几何系数中的 $r$ 可以换成 $a$，但不能把径向微分也删掉，$dr=dz$。课件用三条守恒关系检查删项是否一致。</p>
+<ol>
+<li><strong>绝对角动量：</strong>到地轴的距离 $R=r\cos\varphi$，单位质量的轴向绝对角动量是 $M=R(u+\Omega R)$。无轴向外力矩时 $DM/Dt=0$。若取 $R=a\cos\varphi$，高度变化就不能再通过 $uw/r$ 和 $\tilde f w$ 改变纬向风。</li>
+<li><strong>机械能：</strong>三式分别乘 $u,v,w$ 相加，曲率项和科氏项各自抵消。例如 $-u\tilde f w+w\tilde f u=0$。采用课件的薄层方程时，要成对去掉有关项，否则会凭空产生功率。保留下来的压强力和摩擦力仍可改变机械能。</li>
+<li><strong>质量：</strong>薄层小盒的水平面积不再随高度变，散度里去掉 $2w/r$，保留 $\partial_z w$ 和经线汇聚项 $-v\tan\varphi/a$。</li>
+</ol>
+<p>课件第 43–48 页。在远离极地、范围较小的区域，再把当地东、北、上看成固定方向，才得到局地直角坐标。无摩擦时 $Du/Dt=fv-p_x/\rho$、$Dv/Dt=-fu-p_y/\rho$、$Dw/Dt=-g-p_z/\rho$。散度化为 $u_x+v_y+w_z$。若再取干绝热条件，用 $D\theta/Dt=0$ 和 $p=\rho R_dT$ 补齐方程组。</p>
+<h3 id="part5">例题｜同一个 500 km 区域，放在不同纬度会怎样？</h3>
+<p>按课件第 47 页的尺度比较，取 $a=6370\,\mathrm{km}$，比较北纬 $30^\circ$ 和 $80^\circ$。设经向风速尺度为 $V$，变化尺度为 $L$。</p>
+<p><strong>解：</strong>散度的经向导数尺度为 $V/L$，经线汇聚项尺度为 $V|\tan\varphi|/a$。相除得到 $\varepsilon=L|\tan\varphi|/a$。代入 $L=500\,\mathrm{km}$，两地分别约为 $0.045$ 和 $0.445$。前者只有几个百分点，后者已接近主项的一半。高纬地区经线迅速汇聚，不能仅凭水平距离相同就沿用中纬度近似。这是量级估计，不是预报误差百分比。</p>
+<span id="quiz"></span><details><summary>自测 1｜沿北纬 60° 向东移动 1°，距离和向北移动 1° 相同吗？</summary><p>不同。转角都是 $\pi/180$，向东约 $6370\cos60^\circ\times\pi/180=55.6\,\mathrm{km}$，向北约 $111.2\,\mathrm{km}$。差别来自纬圈半径。</p></details>
+<details><summary>自测 2｜做了薄层近似，就能令铅直速度和铅直加速度都为零吗？</summary><p>不能。薄层近似首先简化几何系数，仍可有上升、下沉和铅直加速度。忽略铅直加速度以得到静力平衡，需要另外比较各项的量级。</p></details>
+</article></main><footer><a href="02.讲义.html">← 上一讲</a><span>自测答案已展开 <b id="count">0</b> / 2</span><a href="04.讲义.html">下一讲 →</a></footer><script>
+document.querySelector('#theme').onclick=()=>{const el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,el.dataset.theme)}catch{}};
+document.querySelectorAll('article details').forEach(d=>d.ontoggle=()=>document.querySelector('#count').textContent=document.querySelectorAll('article details[open]').length);
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>气压坐标系与基本方程组 · 动力气象第一章</title><script>
+MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
+const key='wengu:theme:v1';try{document.documentElement.dataset.theme=localStorage.getItem(key)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script><script async src="../../../assets/vendor/tex-svg.js"></script><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{--bg:#f2f7f3;--paper:#fffefd;--text:#223f37;--muted:#496a60;--line:#d6e6df;--green:#246452;--rose:#994b68;--pink:#fbeef2;--mint:#e6f4ee;background:var(--bg);color:var(--text);margin:0;font:16px/1.95 "Microsoft YaHei",sans-serif}html[data-theme=dark] body{--bg:#11221e;--paper:#1a3029;--text:#eef6f2;--muted:#bdd5ca;--line:#38564d;--green:#9fe2ca;--rose:#f3b7cc;--pink:#412c39;--mint:#233e36}a,button{color:var(--green);text-decoration:none;font:inherit;cursor:pointer}a:hover{text-decoration:underline}button{border:0;background:none}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4vw,calc(50% - 420px));font-size:14px}main,footer{max-width:864px;margin:24px auto;padding:0 16px}header,article{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,48px);background:var(--paper)}header{background:linear-gradient(125deg,var(--mint),var(--paper) 60%,var(--pink));margin-bottom:16px}small{font-weight:700;letter-spacing:.09em;color:var(--rose)}h1,h2,h3{line-height:1.52;color:var(--green);text-wrap:pretty}h1{font:700 clamp(26px,4vw,38px)/1.45 SimSun,serif;margin:.4em 0}h2{font-size:22px;margin:2em 0 .7em;padding-top:1em;border-top:1px solid var(--line)}h2:first-child{margin-top:0;border:none;padding-top:0}h3{font-size:18px;margin:1.5em 0 .5em}header p,footer{color:var(--muted)}p{margin:.8em 0}header a,footer a{display:inline-block;padding:5px 15px;background:var(--paper);border:1px solid var(--line);border-radius:20px;font-size:14px}.tip,details,blockquote{padding:14px 18px;border-radius:14px;background:var(--mint);margin:18px 0}.tip,blockquote{background:var(--pink);border-left:4px solid var(--rose)}summary{cursor:pointer;color:var(--green);font-weight:600}article{overflow-wrap:anywhere}mjx-container[display=true],.scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:9px 0}table{border-collapse:collapse;font-size:15px;width:100%;min-width:490px}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--mint)}ul,ol{padding-left:1.45em}li{margin:.45em 0}footer{padding-bottom:42px}progress{width:100%;accent-color:var(--green);height:7px} @media(max-width:600px){body{font-size:15px}main{padding:0 9px;margin-top:12px}article,header{padding:18px 15px}h2{font-size:19px}nav{gap:6px;font-size:13px}.tip,details{padding:12px}}@media print{nav,footer,.row,progress{display:none}body,article,header{background:white!important;color:black!important}article,header{padding:0;border:none}h2,h3{break-after:avoid}main{max-width:none}}header{padding-block:22px}header p{display:none}.focus{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:18px;padding:18px clamp(16px,4vw,32px);margin-bottom:18px}.focus h2{border:0;margin:6px 0;padding:0;font-size:clamp(19px,3vw,25px)}.focus details{margin:12px 0}.focus .trap{color:var(--rose);background:var(--pink);padding:8px 14px;border-radius:10px;font-weight:bold}.focus a{display:inline-block;margin-right:20px;font-size:14px;text-decoration:underline;text-underline-offset:4px}article :target{background:var(--mint);outline:5px solid var(--mint)}#quiz{display:block}article h3{color:var(--rose)}</style></head><body><nav><a href="../../../index.html#/note/dynamics/chapter-01">← 第一章目录</a><span>07 / 08</span><button id="theme">切换明暗</button></nav><main><header><small>动力气象　/　1.11–12</small><h1>气压坐标系与基本方程组</h1><p>从测厚公式过渡到等压面上的力，练习气压铅直速度与连续方程。</p><div class="row"><a href="06.pdf" target="_blank" rel="noopener">对照原课件 · 65 页 ↗</a><a href="#quiz">直接自测 ↓</a></div></header><section class="focus"><small>本讲重点　·　第 1 章试卷 16–18 题</small><h2>气压向上减小，先判断速度符号。</h2><p>气压坐标中，气压速度表示微团沿轨迹的气压变化率。读等压面图时看位势的水平梯度。</p><p class="trap">易错　气压速度和几何高度速度的单位、正方向都不同。</p><details><summary>判断对错　微团从 850 hPa 移到 700 hPa，这一段平均气压速度为负。</summary><p>对。终点气压减去起点气压为负，经过的时间为正，所以平均气压速度为负。</p></details><a href="#part4">看关键步骤 ↓</a><a href="#part2">看例题 ↓</a></section><article><h2 id="part0">01　为什么高空图画的是 500 hPa，而不是 5 000 米？</h2>
+<p>课件 1.11–12 第 4、11–15、24–25 页。想象两根气柱，底部气压和高度相同，一根暖，一根冷。沿气柱向上走，到头顶剩下的空气重量恰好对应 500 hPa 时停下。暖柱里的空气较疏，同样重量的空气占得更厚，因此你在暖柱里要爬得更高。把各站的停点连起来，就是一张有起伏的<strong>等压面</strong>。</p>
+<p>固定水平位置和时刻，在静力平衡近似下，气压随高度的变化满足</p>
+$$\frac{\partial p}{\partial z}=-\rho g&lt;0,\qquad p(z)=\int_z^{\infty}\rho g\,dz'.$$
+<p>这里取大气顶气压为零。积分表示单位水平面积上方气柱的重量。只要气压场光滑且沿铅直方向严格递减、导数非零，气柱内每个气压值就对应唯一的高度。因此可以用 $(x,y,p)$ 定位，把原先的自变量 $z$ 改写成待求的 $z(x,y,p,t)$。静力平衡保证了这种单调性，并不要求空气静止。</p>
+<h2 id="part1">02　测厚公式：温度怎样决定两层之间的距离？</h2>
+<p>课件第 12–16 页。重力位势 $\Phi$ 是把单位质量空气从海平面抬到指定高度，克服重力所做的功。除以标准重力加速度 $g_0=9.80665\,\mathrm{m\,s^{-2}}$，得到<strong>位势高度</strong> $Z=\Phi/g_0$。它以位势米（gpm）表示，数值接近几何高度，但两者定义不同。</p>
+<ol>
+<li>从 $d\Phi=g\,dz$ 出发，用静力方程消去 $dz$，得到 $d\Phi=-dp/\rho$。</li>
+<li>用干空气状态方程 $p=\rho RT$ 消去密度，得到 $d\Phi=-RT\,d\ln p$。气压向上减小，所以位势向上增大。</li>
+<li>设下层气压为 $p_b$，上层为 $p_t$，且 $p_b&gt;p_t$。从下往上积分，交换积分限以消去负号：</li>
+</ol>
+$$Z_t-Z_b=\frac{R}{g_0}\int_{p_t}^{p_b}T\,\frac{dp}{p}=\frac{R\bar T}{g_0}\ln\frac{p_b}{p_t}.$$
+<p>这里的 $\bar T$ 是按 $\ln p$ 加权的层平均绝对温度，不一定等于两个端点温度的算术平均。比较相同的两个气压层，只有平均温度在变，因而暖层厚、冷层薄。</p>
+<h3 id="part2">例题一｜已知温度，能不能直接报出上层高度？</h3>
+<p>按第 15 页关系设题。某站 1 000 hPa 面的位势高度为 120 gpm，至 500 hPa 的层平均温度为 270 K。取 $R=287\,\mathrm{J\,kg^{-1}K^{-1}}$。求 500 hPa 面高度；若下层高度不变，整层平均升温 5 K，结果如何？</p>
+<p>先算厚度。两端用同一气压单位，故比值为 2。代入得</p>
+$$\Delta Z=\frac{287\times270}{9.80665}\ln2\approx5477\ \mathrm{gpm}.$$
+<p>再加下层高度，得 $Z_{500}\approx5597\ \mathrm{gpm}$。升温时只需把温度增量代入同一系数，厚度增加约 101 gpm，上层升至约 5 698 gpm。若没有给下层高度，第一问只能求厚度，不能确定上层的绝对高度。</p>
+<h2 id="part3">03　换坐标后，气压梯度力去哪了？</h2>
+<p>课件第 27–37、43–46 页。沿等高面向东走，高度不变；沿等压面向东走，可能还要爬坡。对任意要素 $F$，链式法则把后一条路径上的变化拆成两部分：</p>
+$$\left(\frac{\partial F}{\partial x}\right)_p=\left(\frac{\partial F}{\partial x}\right)_z+\frac{\partial F}{\partial z}\left(\frac{\partial z}{\partial x}\right)_p.$$
+<p>令 $F=p$，左端为零。代入 $\partial_z p=-\rho g$，便得到 $(\partial_xp)_z=\rho g(\partial_xz)_p$。南北方向同理。在局地取重力加速度为常数，水平气压梯度力可以写成</p>
+$$-\frac{1}{\rho}\nabla_zp=-\nabla_p\Phi=-g_0\nabla_p Z.$$
+<div class="tip"><strong>易错：</strong>等压面上气压处处相同，不代表水平气压梯度力消失。看等压面图时，要找位势高度降低最快的方向。等高线越密，在相同等值距和地图比例尺下，梯度力越大。</div>
+<h2 id="part4">04　两种铅直速度与五个基本方程</h2>
+<p>课件第 35–37、44–58、60–64 页。$w=Dz/Dt$ 量的是每秒走了多少米；$\omega=Dp/Dt$ 量的是随微团测得的气压每秒改变多少帕。令 $\mathbf V=(u,v)$，则</p>
+$$\omega=(\partial_t p)_z+\mathbf V\cdot\nabla_zp-\rho gw,\qquad \frac D{Dt}=(\partial_t)_p+\mathbf V\cdot\nabla_p+\omega\partial_p.$$
+<p>只有前两项较小时才用 $\omega\approx-\rho gw$，此时负值指示上升。下表忽略摩擦，$f$ 为科氏参数，$\mathbf k$ 铅直向上，$Q$ 是单位质量加热率。</p>
+<div class="scroll"><table><thead><tr><th>方程</th><th>写法与用途</th></tr></thead><tbody>
+<tr><td>水平运动（两个分量）</td><td>$D\mathbf V/Dt+f\mathbf k\times\mathbf V=-\nabla_p\Phi$，预报水平风。</td></tr>
+<tr><td>热力学</td><td>$DT/Dt-(R/c_p)T\omega/p=Q/c_p$，预报温度。绝热上升时气压下降，温度也降低。</td></tr>
+<tr><td>静力平衡</td><td>$\partial_p\Phi=-RT/p$，由温度和参考面位势诊断其他层位势。</td></tr>
+<tr><td>连续方程</td><td>$\nabla_p\cdot\mathbf V+\partial_p\omega=0$，由水平散度及边界值诊断 $\omega$。</td></tr>
+</tbody></table></div>
+<p>为何连续方程没有显式密度？静力平衡下，一小层的单位面积质量为 $|dp|/g$。质量已经体现在压差里。代价是地面气压随地形和时间而变，等压面可能穿入山体，不能处处把下边界设为固定气压面。</p>
+<h3 id="part5">例题二｜低层辐合，上边界的气压速度是多少？</h3>
+<p>设 900 至 800 hPa 层水平散度恒为 $-2\times10^{-5}\,\mathrm{s^{-1}}$，下界 $\omega_{900}=0$。由连续方程，$\partial_p\omega$ 为正；向上积分时压差却为负：</p>
+$$\omega_{800}=0+2\times10^{-5}\times(800-900)\times100=-0.20\,\mathrm{Pa\,s^{-1}}.$$
+<p>结果与低层汇入的空气从上方流出一致。乘 100 是把 hPa 换成 Pa，若漏掉就会把速度低估一百倍。</p>
+<h2 id="part6">05　合上课件自测</h2>
+<span id="quiz"></span><details><summary>① 气块沿倾斜但静止的等压面向高处走，两个铅直速度分别怎样？</summary><p>气压不变，$\omega=0$；高度增加，$w&gt;0$。此时水平气压平流贡献与铅直贡献抵消，不能只留 $-\rho gw$。</p></details>
+<details><summary>② 只知道某层水平辐合，能断定这一层处处上升吗？</summary><p>不能。辐合只确定 $\partial_p\omega&gt;0$，即向上走时 $\omega$ 变小。若下界为较大的正值，上界仍可能为正。必须补充边界条件再积分。</p></details>
+</article></main><footer><a href="05.讲义.html">← 上一讲</a><span>自测答案已展开 <b id="count">0</b> / 2</span><a href="07.讲义.html">下一讲 →</a></footer><script>
+document.querySelector('#theme').onclick=()=>{const el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,el.dataset.theme)}catch{}};
+document.querySelectorAll('article details').forEach(d=>d.ontoggle=()=>document.querySelector('#count').textContent=document.querySelectorAll('article details[open]').length);
+</script></body></html>

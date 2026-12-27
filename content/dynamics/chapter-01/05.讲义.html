@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>中纬度大尺度运动的简化 · 动力气象第一章</title><script>
+MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
+const key='wengu:theme:v1';try{document.documentElement.dataset.theme=localStorage.getItem(key)||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}
+</script><script async src="../../../assets/vendor/tex-svg.js"></script><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:74px}body{--bg:#f2f7f3;--paper:#fffefd;--text:#223f37;--muted:#496a60;--line:#d6e6df;--green:#246452;--rose:#994b68;--pink:#fbeef2;--mint:#e6f4ee;background:var(--bg);color:var(--text);margin:0;font:16px/1.95 "Microsoft YaHei",sans-serif}html[data-theme=dark] body{--bg:#11221e;--paper:#1a3029;--text:#eef6f2;--muted:#bdd5ca;--line:#38564d;--green:#9fe2ca;--rose:#f3b7cc;--pink:#412c39;--mint:#233e36}a,button{color:var(--green);text-decoration:none;font:inherit;cursor:pointer}a:hover{text-decoration:underline}button{border:0;background:none}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:12px max(4vw,calc(50% - 420px));font-size:14px}main,footer{max-width:864px;margin:24px auto;padding:0 16px}header,article{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,5vw,48px);background:var(--paper)}header{background:linear-gradient(125deg,var(--mint),var(--paper) 60%,var(--pink));margin-bottom:16px}small{font-weight:700;letter-spacing:.09em;color:var(--rose)}h1,h2,h3{line-height:1.52;color:var(--green);text-wrap:pretty}h1{font:700 clamp(26px,4vw,38px)/1.45 SimSun,serif;margin:.4em 0}h2{font-size:22px;margin:2em 0 .7em;padding-top:1em;border-top:1px solid var(--line)}h2:first-child{margin-top:0;border:none;padding-top:0}h3{font-size:18px;margin:1.5em 0 .5em}header p,footer{color:var(--muted)}p{margin:.8em 0}header a,footer a{display:inline-block;padding:5px 15px;background:var(--paper);border:1px solid var(--line);border-radius:20px;font-size:14px}.tip,details,blockquote{padding:14px 18px;border-radius:14px;background:var(--mint);margin:18px 0}.tip,blockquote{background:var(--pink);border-left:4px solid var(--rose)}summary{cursor:pointer;color:var(--green);font-weight:600}article{overflow-wrap:anywhere}mjx-container[display=true],.scroll{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:9px 0}table{border-collapse:collapse;font-size:15px;width:100%;min-width:490px}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:var(--mint)}ul,ol{padding-left:1.45em}li{margin:.45em 0}footer{padding-bottom:42px}progress{width:100%;accent-color:var(--green);height:7px} @media(max-width:600px){body{font-size:15px}main{padding:0 9px;margin-top:12px}article,header{padding:18px 15px}h2{font-size:19px}nav{gap:6px;font-size:13px}.tip,details{padding:12px}}@media print{nav,footer,.row,progress{display:none}body,article,header{background:white!important;color:black!important}article,header{padding:0;border:none}h2,h3{break-after:avoid}main{max-width:none}}header{padding-block:22px}header p{display:none}.focus{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--green);border-radius:18px;padding:18px clamp(16px,4vw,32px);margin-bottom:18px}.focus h2{border:0;margin:6px 0;padding:0;font-size:clamp(19px,3vw,25px)}.focus details{margin:12px 0}.focus .trap{color:var(--rose);background:var(--pink);padding:8px 14px;border-radius:10px;font-weight:bold}.focus a{display:inline-block;margin-right:20px;font-size:14px;text-decoration:underline;text-underline-offset:4px}article :target{background:var(--mint);outline:5px solid var(--mint)}#quiz{display:block}article h3{color:var(--rose)}</style></head><body><nav><a href="../../../index.html#/note/dynamics/chapter-01">← 第一章目录</a><span>06 / 08</span><button id="theme">切换明暗</button></nav><main><header><small>动力气象　/　1.9–10</small><h1>中纬度大尺度运动的简化</h1><p>对比零级与一级近似，理解地转平衡、准静力和小散度的关系。</p><div class="row"><a href="05.pdf" target="_blank" rel="noopener">对照原课件 · 59 页 ↗</a><a href="#quiz">直接自测 ↓</a></div></header><section class="focus"><small>本讲重点　·　第 1 章试卷 14–15 题</small><h2>地转平衡解释主要风场，偏差解释变化。</h2><p>先比较惯性项与科氏项，再判断能否用地转近似。需要解释辐合与上升时，不能只留零级平衡。</p><p class="trap">易错　区分速度小、加速度小和速度为零。</p><details><summary>判断对错　满足准静力平衡，就可以把铅直速度直接设为零。</summary><p>错。准静力约束的是铅直方向的受力，铅直加速度很小不等于没有上升运动。</p></details><a href="#part1">看关键步骤 ↓</a><a href="#part5">看例题 ↓</a></section><article><h2 id="part0">天气图能告诉你此刻的风，为什么不能直接预报明天？</h2>
+<p>在课件第 12 页的 500 hPa 图上，先遮住风矢，只看等高线，往往就能猜出风大致沿哪条线吹。再看第 56–58 页相隔 12 小时的三张图，要知道槽线怎样移动，单靠一张图就不够了。前者是<strong>诊断</strong>：寻找同一时刻不同场之间的关系；后者是<strong>预报</strong>：必须留下控制时间变化的项。</p>
+<h2 id="part1">从力的大小推到零级、一级近似</h2>
+<p>按第 9–16 页，在中纬度自由大气取 $x$ 向东、$y$ 向北、$z$ 向上，忽略摩擦。水平风记作 $\mathbf V_h=(u,v)$，$f$ 是地转参数。沿东西方向，气压梯度力和科氏力大体抵消，剩下的差值才让空气加速：</p>
+<p>$$\partial_t u+u\partial_xu+v\partial_yu+w\partial_zu=fv-\frac{1}{\rho}\partial_xp.$$</p>
+<p>取 $U=10\,\mathrm{m/s}$、$W=0.01\,\mathrm{m/s}$、$L=10^6\,\mathrm m$、$D=10^4\,\mathrm m$、$|f|=10^{-4}\,\mathrm{s^{-1}}$，时间取 $L/U$。依次比较：</p>
+<div class="scroll"><table><thead><tr><th>加速度项</th><th>量级（$\mathrm{m/s^2}$）</th><th>如何处理</th></tr></thead><tbody>
+<tr><td>科氏力、水平气压梯度力</td><td>$|f|U\sim10^{-3}$</td><td>零级即保留，两者近似平衡</td></tr>
+<tr><td>局地变化、水平平流</td><td>$U^2/L\sim10^{-4}$</td><td>一级保留，描述缓慢演变</td></tr>
+<tr><td>铅直输送水平动量</td><td>$WU/D\sim10^{-5}$</td><td>本例一级略去，实际预报中可保留</td></tr>
+</tbody></table></div>
+<p>零级令水平合力近似为零，联立南北分量，得到等高面上的<strong>地转风</strong>：</p>
+<p>$$u_g=-\frac{1}{\rho f}\partial_y p,\qquad v_g=\frac{1}{\rho f}\partial_xp.$$</p>
+<p>风垂直于水平气压梯度，故沿等压线吹。北半球背风而立，低压在左。换成等压面图，应看等位势高度线，不能在同一等压面上直接求水平气压差。</p>
+<h3 id="part2">铅直方向为什么仍有运动？</h3>
+<p>由 $\rho\,\mathrm Dw/\mathrm Dt=-\partial_zp-\rho g$，扣去背景静力平衡，剩下 $-\partial_zp'-\rho'g$。铅直加速度约为 $UW/L=10^{-7}\,\mathrm{m/s^2}$，远小于两项各自对应的加速度，故 $\partial_zp'\approx-\rho'g$，加回背景得到 $\partial_zp\approx-\rho g$。近似掉的是<strong>加速度</strong>，不是速度。</p>
+<h2 id="part3">小散度如何维持上升运动？</h2>
+<p>连续方程中 $\partial_xu$ 和 $\partial_yv$ 各约 $10^{-5}\,\mathrm{s^{-1}}$，零级互相抵消。一级要看它们的余量。忽略密度小扰动的变化，保留背景密度随高度的变化，得到非弹性近似（第 18–21 页）：</p>
+<p>$$\bar\rho\,\nabla_h\cdot\mathbf V_h+\partial_z(\bar\rho w)=0.$$</p>
+<p>从地面向上积分，若上下边界均无质量通量，则整层密度加权水平散度积分为零。这是<strong>达因补偿原理</strong>：低层辐合可以由高层辐散补偿，并非每一层都无辐散。</p>
+<p>第 23–27 页把这种缓慢演变的涡旋概括为准水平、准地转、准静力、准水平无辐散。四个“准”都留有余量。干绝热时由 $c_p\mathrm DT/\mathrm Dt=\rho^{-1}\mathrm Dp/\mathrm Dt$，取 $\mathrm Dp/\mathrm Dt\approx-\rho gw$，展开温度全导数得：</p>
+<p>$$\partial_tT\approx-\mathbf V_h\cdot\nabla_hT-w\left(\partial_zT+g/c_p\right).$$</p>
+<div class="tip"><strong>易错：</strong>水平动量方程中铅直输送小，不代表温度方程中也小。层结稳定时，若无水平温度平流，上升仍可造成局地降温。</div>
+<h2 id="part4">怎样判断近似是否适用？</h2>
+<p>第 29–31 页：把 $f=2\Omega\sin\varphi$ 在参考纬度展开，用北向距离 $y=a(\varphi-\varphi_0)$ 代替纬度差，得到 $f\approx f_0+\beta y$，其中 $\beta=2\Omega\cos\varphi_0/a$。只取常数是 $f$ 平面；保留南北变化是 $\beta$ 平面。赤道上 $f_0=0$，应取 $f\approx\beta y$，不能除以零求地转风。</p>
+<p>第 38–50 页：令 $u=Uu^*$、$x=Lx^*$、$t=\tau t^*$，将水平动量方程除以 $|f_0|U$。局地项和水平平流项前的系数分别是基别尔数与罗斯贝数。</p>
+<div class="scroll"><table><thead><tr><th>参数</th><th>物理判断</th></tr></thead><tbody>
+<tr><td>$Ki=1/(|f_0|\tau)$</td><td>局地惯性相对科氏力；小表示变化慢</td></tr>
+<tr><td>$Ro=U/(|f_0|L)$</td><td>水平平流惯性相对科氏力；小表示旋转重要</td></tr>
+<tr><td>$Ri\sim N^2D^2/U^2$</td><td>以 $U/D$ 估风切变；稳定层结越强、切变越弱，越不利于切变湍流发展</td></tr>
+<tr><td>$D/H$</td><td>系统厚度与标高之比；远小于一表示浅薄，区别于宽高关系</td></tr>
+</tbody></table></div>
+<h2 id="part5">例题与自测</h2>
+<p>沿用上面的尺度，北半球某等高面向北 500 km 气压下降 5 hPa，东西无压差，取 $\rho=1\,\mathrm{kg/m^3}$。求地转风并检验近似。</p>
+<ol><li>换单位并保留方向：$\partial_y p\approx-500/(5\times10^5)=-10^{-3}\,\mathrm{Pa/m}$。</li><li>代入得 $u_g=10\,\mathrm{m/s}$、$v_g=0$。气流向东，是西风；北侧低压在左，符号正确。</li><li>以系统尺度而非两站间距估算，$\tau=L/U=10^5\,\mathrm s$，故 $Ki=Ro=0.1$。两种惯性项都比科氏项小一阶，作首要近似合理。</li></ol>
+<span id="quiz"></span><details><summary>① 若系统只用 1000 秒就显著变化，空间尺度不变，还能这样估风吗？</summary><p>不能仅凭 $Ro$ 小就接受地转近似。此时 $Ki=10$，局地加速度比科氏项还大；两数相等依赖于取平流时间。</p></details>
+<details><summary>② 地面不透气，低层持续水平辐合。层顶的气流向哪儿走？</summary><p>散度为负，故 $\partial_z(\bar\rho w)&gt;0$。从地面零通量向上累加，层顶质量通量为正，即向上。若指整个大气柱，还要考虑上层辐散补偿。</p></details>
+</article></main><footer><a href="04.讲义.html">← 上一讲</a><span>自测答案已展开 <b id="count">0</b> / 2</span><a href="06.讲义.html">下一讲 →</a></footer><script>
+document.querySelector('#theme').onclick=()=>{const el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(key,el.dataset.theme)}catch{}};
+document.querySelectorAll('article details').forEach(d=>d.ontoggle=()=>document.querySelector('#count').textContent=document.querySelectorAll('article details[open]').length);
+</script></body></html>
