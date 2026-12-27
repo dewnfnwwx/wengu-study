@@ -1,0 +1,7 @@
+*.pdf
+*.ppt*
+*.doc*
+*.zip
+.env*
+node_modules/
+dist/
