@@ -307,7 +307,7 @@ async function loadLibrary(config) {
       continue;
     }
     seenIds.add(subject.id);
-    subjects.push(subject);
+    if (subject.notes.length) subjects.push(subject);
   }
 
   subjects.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-CN'));

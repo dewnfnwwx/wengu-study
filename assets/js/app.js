@@ -258,7 +258,7 @@
 
   function activityFor(key) {
     const value = state.activity[key];
-    return Array.isArray(value) ? value : [];
+    return Array.isArray(value) ? value.filter(id => noteById.has(id)) : [];
   }
 
   function todayActivityCount() {
@@ -1883,7 +1883,7 @@
         <div class="search-empty">
           <span class="search-empty-icon">${icon('search', 24)}</span>
           <strong>没有找到相关资料</strong>
-          <span>换个关键词试试，例如「平流」「探空」或「辐射」。</span>
+          <span>换个关键词试试，例如「热成风」「环流」或「涡度」。</span>
         </div>`;
     } else {
       html += searchState.results

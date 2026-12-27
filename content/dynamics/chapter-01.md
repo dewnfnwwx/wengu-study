@@ -77,4 +77,4 @@ order: 0
 - [ ] 1.11–12 · 气压坐标系与基本方程组
 - [ ] 1.13–14 · 平衡流场与热成风
 
-[回看全导数专题](total-derivative.md) · [进入第二章：环流与涡度](chapter-02.md)
+[回看全导数与局地导数](./content/dynamics/chapter-01/01.讲义.html) · [进入第二章：环流与涡度](chapter-02.md)
